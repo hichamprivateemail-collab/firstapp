@@ -3,81 +3,375 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin - Set Price</title>
+  <title>Admin - My Product</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
-    .card { max-width: 500px; margin: 60px auto; background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
-    label { display: block; margin-top: 16px; font-weight: bold; }
-    input { width: 100%; padding: 10px; margin-top: 6px; box-sizing: border-box; }
-    button { margin-top: 20px; padding: 10px 20px; background: #2a7; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
-    .msg { margin-top: 12px; color: #2a7; font-weight: bold; }
-    a { display: inline-block; margin-top: 20px; color: #555; font-size: .9em; }
-    textarea { width: 100%; height: 100px; margin-top: 10px; font-family: monospace; }
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #4f46e5;
+      --accent-dark: #4338ca;
+      --accent-soft: #eef2ff;
+      --border: #e5e7eb;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 40%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .back-link {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      transition: all 0.2s ease;
+    }
+    .back-link:hover { color: var(--accent); border-color: #c7d2fe; background: var(--accent-soft); }
+
+    .header { margin-bottom: 28px; }
+    .header h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+    .header p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 10px 40px rgba(79, 70, 229, 0.06), 0 1px 3px rgba(0,0,0,0.04);
+      border: 1px solid var(--border);
+    }
+    .panel h2 {
+      margin: 0 0 20px;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+    }
+    .field { margin-bottom: 18px; }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #374151;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #a5b4fc;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .hint { margin-top: 6px; font-size: 0.8rem; color: var(--muted); }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: #f9fafb; border-color: #c7d2fe; color: var(--accent); }
+
+    .msg {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+    }
+    .msg.show { display: block; }
+    .msg.success { background: var(--success-bg); color: #065f46; border: 1px solid #a7f3d0; }
+    .msg.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    /* Preview */
+    .preview-card {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      border-radius: 16px;
+      padding: 28px;
+      color: #fff;
+      margin-bottom: 20px;
+      min-height: 180px;
+    }
+    .preview-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .preview-name { margin: 0 0 8px; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+    .preview-desc { margin: 0 0 20px; font-size: 0.9rem; line-height: 1.6; opacity: 0.9; }
+    .preview-price {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+
+    .export-box label { margin-bottom: 8px; }
+    .export-box textarea {
+      min-height: 140px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      background: #f9fafb;
+      color: #374151;
+      resize: vertical;
+    }
+    .export-note {
+      margin: 10px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 1fr; gap: 0; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Admin - Set Price</h1>
-    <label>Product name
-      <input id="name" type="text">
-    </label>
-    <label>Description
-      <input id="description" type="text">
-    </label>
-    <label>Price
-      <input id="price" type="number" step="0.01" min="0">
-    </label>
-    <label>Currency
-      <input id="currency" type="text">
-    </label>
-    <button id="save">Save</button>
-    <div class="msg" id="msg"></div>
+  <div class="page">
+    <div class="topbar">
+      <a class="brand" href="index.html">MyStore</a>
+      <div style="display:flex; gap:10px;">
+        <a class="back-link" href="inventory.html">Inventory</a>
+        <a class="back-link" href="index.html">&larr; Back to product</a>
+      </div>
+    </div>
 
-    <h3>Export data.json</h3>
-    <p>Copy the text below into your <code>data.json</code> file to make the change permanent.</p>
-    <textarea id="json" readonly></textarea>
-    <a href="index.html">Back to product page</a>
+    <div class="header">
+      <h1>Admin panel</h1>
+      <p>Update your product details and price. Changes are saved in this browser and reflected on the product page.</p>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Product details</h2>
+
+        <div class="field">
+          <label for="name">Product name</label>
+          <input id="name" type="text" placeholder="My Product">
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <input id="description" type="text" placeholder="A short description of your product">
+          <div class="hint">Keep it short and clear for the product page.</div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="price">Price</label>
+            <input id="price" type="number" step="0.01" min="0" placeholder="19.99">
+          </div>
+          <div class="field">
+            <label for="currency">Currency</label>
+            <input id="currency" type="text" placeholder="USD" maxlength="10">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="stock">Stock quantity</label>
+          <input id="stock" type="number" step="1" min="0" placeholder="25">
+          <div class="hint">Number of units available in inventory.</div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="saveBtn">Save changes</button>
+          <button class="btn btn-secondary" id="resetBtn" type="button">Reset to data.json</button>
+        </div>
+        <div class="msg" id="msg"></div>
+      </section>
+
+      <aside class="panel">
+        <h2>Live preview</h2>
+        <div class="preview-card">
+          <span class="preview-label">Product preview</span>
+          <p class="preview-name" id="previewName">My Product</p>
+          <p class="preview-desc" id="previewDesc">A short description of your product.</p>
+          <span class="preview-price" id="previewPrice">USD 0.00</span>
+          <div style="margin-top:14px; font-size:0.85rem; opacity:0.9;">Stock: <strong id="previewStock">0</strong></div>
+        </div>
+
+        <div class="export-box">
+          <label for="json">data.json (export)</label>
+          <textarea id="json" readonly></textarea>
+          <p class="export-note">To make the change permanent for everyone, copy this JSON into <code>my-product/data.json</code>.</p>
+        </div>
+      </aside>
+    </div>
   </div>
 
   <script>
-    async function init() {
-      const saved = JSON.parse(localStorage.getItem('productData') || 'null');
-      let data;
-      if (saved) {
-        data = saved;
-      } else {
-        const res = await fetch('data.json');
-        data = await res.json();
-      }
-      document.getElementById('name').value = data.name;
-      document.getElementById('description').value = data.description;
-      document.getElementById('price').value = data.price;
-      document.getElementById('currency').value = data.currency;
-      updateJson();
-    }
+    const STORAGE_KEY = 'productData';
+    const DEFAULT_PRODUCT = { name: 'My Product', description: 'A simple, reliable product made for everyday use.', price: 19.99, currency: 'USD', stock: 25 };
 
-    function updateJson() {
-      const data = {
-        name: document.getElementById('name').value,
-        description: document.getElementById('description').value,
-        price: parseFloat(document.getElementById('price').value) || 0,
-        currency: document.getElementById('currency').value
+    function getFormData() {
+      const stockVal = parseInt(document.getElementById('stock').value, 10);
+      return {
+        name: document.getElementById('name').value.trim() || 'My Product',
+        description: document.getElementById('description').value.trim() || 'A simple, reliable product made for everyday use.',
+        price: parseFloat(document.getElementById('price').value),
+        currency: document.getElementById('currency').value.trim() || 'USD',
+        stock: Number.isFinite(stockVal) ? stockVal : 0
       };
-      document.getElementById('json').value = JSON.stringify(data, null, 2);
-      return data;
     }
 
-    document.getElementById('save').addEventListener('click', () => {
-      const data = updateJson();
-      localStorage.setItem('productData', JSON.stringify(data));
-      document.getElementById('msg').textContent = 'Saved! View the product page to see the new price.';
+    function render(data) {
+      const price = Number.isFinite(data.price) ? data.price : 0;
+      const currency = data.currency || 'USD';
+      const stock = Math.max(0, parseInt(data.stock, 10) || 0);
+      const priceText = currency + ' ' + price.toFixed(2);
+
+      document.getElementById('previewName').textContent = data.name;
+      document.getElementById('previewDesc').textContent = data.description;
+      document.getElementById('previewPrice').textContent = priceText;
+      document.getElementById('previewStock').textContent = stock;
+      document.getElementById('json').value = JSON.stringify({
+        name: data.name,
+        description: data.description,
+        price: price,
+        currency: currency,
+        stock: stock
+      }, null, 2);
+    }
+
+    function showMsg(text, type) {
+      const el = document.getElementById('msg');
+      el.textContent = text;
+      el.className = 'msg show ' + type;
+    }
+
+    function fillForm(data) {
+      const merged = { ...DEFAULT_PRODUCT, ...data };
+      document.getElementById('name').value = merged.name || '';
+      document.getElementById('description').value = merged.description || '';
+      document.getElementById('price').value = merged.price ?? '';
+      document.getElementById('currency').value = merged.currency || 'USD';
+      document.getElementById('stock').value = merged.stock ?? 0;
+      render(getFormData());
+    }
+
+    async function loadInitial() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved) { fillForm(saved); return; }
+      try {
+        const res = await fetch('data.json');
+        fillForm(await res.json());
+      } catch (e) {
+        fillForm(DEFAULT_PRODUCT);
+      }
+    }
+
+    // Live preview updates
+    ['name', 'description', 'price', 'currency', 'stock'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => render(getFormData()));
     });
 
-    ['name', 'description', 'price', 'currency'].forEach(id => {
-      document.getElementById(id).addEventListener('input', updateJson);
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      const data = getFormData();
+      if (!Number.isFinite(data.price) || data.price < 0) {
+        showMsg('Please enter a valid price (0 or higher).', 'error');
+        return;
+      }
+      if (!Number.isInteger(data.stock) || data.stock < 0) {
+        showMsg('Please enter a valid stock quantity (0 or higher).', 'error');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      render(data);
+      showMsg('Saved. The product and inventory pages will show the updated data.', 'success');
     });
 
-    init();
+    document.getElementById('resetBtn').addEventListener('click', async () => {
+      localStorage.removeItem(STORAGE_KEY);
+      try {
+        const res = await fetch('data.json');
+        fillForm(await res.json());
+        showMsg('Reset to data.json values.', 'success');
+      } catch (e) {
+        fillForm(DEFAULT_PRODUCT);
+        showMsg('Reset to default values (could not read data.json).', 'success');
+      }
+    });
+
+    loadInitial();
   </script>
 </body>
 </html>

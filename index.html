@@ -45,6 +45,7 @@
       color: var(--accent);
       text-decoration: none;
     }
+    .nav-links { display: flex; gap: 10px; align-items: center; }
     .admin-link {
       font-size: 0.9rem;
       color: var(--muted);
@@ -138,6 +139,24 @@
       font-size: 0.85rem;
       color: var(--muted);
     }
+    .stock-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #374151;
+    }
+    .stock-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+    }
+    .stock-dot.low { background: #f59e0b; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.12); }
+    .stock-dot.out { background: #ef4444; box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12); }
 
     .product-visual {
       position: relative;
@@ -246,7 +265,10 @@
   <div class="page">
     <div class="topbar">
       <a class="brand" href="index.html">MyStore</a>
-      <a class="admin-link" href="admin.html">Admin panel</a>
+      <div class="nav-links">
+        <a class="admin-link" href="inventory.html">Inventory</a>
+        <a class="admin-link" href="admin.html">Admin panel</a>
+      </div>
     </div>
 
     <main class="hero">
@@ -264,6 +286,10 @@
             Buy now
           </button>
           <span class="trust">Free updates &bull; Simple setup</span>
+        </div>
+        <div class="stock-status" id="stockStatus">
+          <span class="stock-dot" id="stockDot"></span>
+          <span id="stockText">Checking availability...</span>
         </div>
       </div>
 
@@ -306,28 +332,56 @@
   </div>
 
   <script>
+    const STORAGE_KEY = 'productData';
+    const DEFAULT_PRODUCT = { name: 'My Product', description: 'A simple, reliable product made for everyday use.', price: 19.99, currency: 'USD', stock: 25 };
+
     async function loadProduct() {
-      const saved = JSON.parse(localStorage.getItem('productData') || 'null');
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       let data = saved;
       if (!saved) {
         try {
           const res = await fetch('data.json');
           data = await res.json();
         } catch (e) {
-          data = { name: 'My Product', description: 'A simple, reliable product made for everyday use.', price: 19.99, currency: 'USD' };
+          data = DEFAULT_PRODUCT;
         }
       }
+      data = { ...DEFAULT_PRODUCT, ...data };
       const priceText = data.currency + ' ' + Number(data.price).toFixed(2);
       document.getElementById('name').textContent = data.name;
       document.getElementById('description').textContent = data.description;
       document.getElementById('price').textContent = priceText;
       document.getElementById('priceTag').textContent = priceText;
       document.title = data.name;
+
+      const stock = Math.max(0, parseInt(data.stock, 10) || 0);
+      const dot = document.getElementById('stockDot');
+      const text = document.getElementById('stockText');
+      dot.className = 'stock-dot';
+      if (stock === 0) {
+        dot.classList.add('out');
+        text.textContent = 'Out of stock';
+        buyBtn.disabled = true;
+        buyBtn.style.opacity = '0.6';
+        buyBtn.style.cursor = 'not-allowed';
+      } else if (stock <= 5) {
+        dot.classList.add('low');
+        text.textContent = 'Low stock — only ' + stock + ' left';
+        buyBtn.disabled = false;
+        buyBtn.style.opacity = '';
+        buyBtn.style.cursor = '';
+      } else {
+        text.textContent = 'In stock (' + stock + ' available)';
+        buyBtn.disabled = false;
+        buyBtn.style.opacity = '';
+        buyBtn.style.cursor = '';
+      }
     }
 
     const buyBtn = document.getElementById('buyBtn');
     const buyBtnDefault = buyBtn.innerHTML;
     buyBtn.addEventListener('click', () => {
+      if (buyBtn.disabled) return;
       buyBtn.textContent = 'Thanks for your interest!';
       buyBtn.style.background = '#059669';
       buyBtn.style.boxShadow = '0 4px 14px rgba(5, 150, 105, 0.3)';
@@ -336,7 +390,7 @@
         buyBtn.innerHTML = buyBtnDefault;
         buyBtn.style.background = '';
         buyBtn.style.boxShadow = '';
-        buyBtn.disabled = false;
+        loadProduct(); // restore correct stock/button state
       }, 1800);
     });
 
