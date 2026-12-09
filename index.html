@@ -3,172 +3,351 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Product</title>
+  <title>Store</title>
+  <link rel="stylesheet" href="styles.css" />
   <style>
-    :root {
-      --bg: #f6f7f9;
-      --card: #ffffff;
-      --text: #1a1d21;
-      --muted: #6b7280;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --border: #e5e7eb;
+    body.store {
+      display: flex;
+      flex-direction: column;
     }
 
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
+    .store-main {
+      flex: 1;
       display: grid;
       place-items: center;
-      padding: 24px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      width: 100%;
+      padding: 32px 20px 56px;
     }
 
     .product-card {
       width: 100%;
-      max-width: 380px;
-      background: var(--card);
+      max-width: 420px;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 28px;
-      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.08);
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: #eff6ff;
-      border-radius: 999px;
-      padding: 4px 10px;
-      margin-bottom: 16px;
+      box-shadow: 0 16px 40px rgba(17, 24, 39, 0.08);
     }
 
     .product-name {
-      font-size: 26px;
-      line-height: 1.25;
-      margin: 0 0 10px;
+      margin: 14px 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .product-desc {
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .product-desc[hidden] {
+      display: none;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 20px 0 24px;
     }
 
     .product-price {
-      font-size: 32px;
+      margin: 0;
+      font-size: 34px;
       font-weight: 700;
-      margin: 0 0 24px;
+      letter-spacing: -0.02em;
     }
 
-    .product-price .currency {
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--muted);
-      vertical-align: super;
-      margin-right: 2px;
+    .buy-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
     }
 
-    button {
-      width: 100%;
-      padding: 14px 18px;
-      font-size: 16px;
-      font-weight: 600;
-      color: #fff;
-      background: var(--accent);
+    .qty {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      flex: none;
+    }
+
+    .qty-btn {
+      width: 40px;
+      height: 48px;
       border: none;
-      border-radius: 10px;
+      background: #fff;
+      font-size: 20px;
+      line-height: 1;
+      color: var(--text);
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.05s ease;
     }
 
-    button:hover { background: var(--accent-hover); }
-    button:active { transform: translateY(1px); }
+    .qty-btn:hover:not(:disabled) {
+      background: #f3f4f6;
+    }
 
-    .status {
-      margin-top: 14px;
-      font-size: 14px;
-      color: var(--muted);
+    .qty-btn:disabled {
+      color: #c7cbd1;
+      cursor: not-allowed;
+    }
+
+    .qty-input {
+      width: 52px;
+      height: 48px;
+      border: none;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
       text-align: center;
-      min-height: 20px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      -moz-appearance: textfield;
     }
 
-    .error {
-      color: #b91c1c;
-      padding: 12px;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: 10px;
-      font-size: 14px;
-      line-height: 1.5;
+    .qty-input::-webkit-outer-spin-button,
+    .qty-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .qty-input:disabled {
+      color: #c7cbd1;
+      background: #fafafa;
+    }
+
+    .buy-btn {
+      flex: 1;
+      height: 50px;
+    }
+
+    .product-card .message {
+      margin: 16px 0 0;
+    }
+
+    @media (max-width: 420px) {
+      .buy-row {
+        flex-direction: column;
+      }
+
+      .qty {
+        justify-content: space-between;
+      }
     }
   </style>
 </head>
-<body>
-  <main class="product-card" aria-live="polite">
-    <span class="badge">Product</span>
-    <h1 class="product-name" id="product-name">Loading…</h1>
-    <p class="product-price" id="product-price"></p>
-    <button id="buy-button" type="button" disabled>Add to cart</button>
-    <p class="status" id="status"></p>
+<body class="store">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span id="store-name">Store</span>
+    </a>
+    <a class="topbar-link" href="admin.html">Admin panel</a>
+  </header>
+
+  <main class="store-main">
+    <article class="product-card" aria-live="polite">
+      <span class="badge">Product</span>
+      <h1 class="product-name" id="product-name">Loading…</h1>
+      <p class="product-desc" id="product-description" hidden></p>
+
+      <div class="price-row">
+        <p class="product-price" id="product-price"></p>
+        <span class="pill" id="stock-pill" hidden></span>
+      </div>
+
+      <div class="buy-row">
+        <div class="qty" role="group" aria-label="Quantity">
+          <button type="button" class="qty-btn" id="qty-minus" aria-label="Decrease quantity">−</button>
+          <input class="qty-input" id="qty" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantity" />
+          <button type="button" class="qty-btn" id="qty-plus" aria-label="Increase quantity">+</button>
+        </div>
+        <button type="button" class="btn btn-primary buy-btn" id="buy-button" disabled>Add to cart</button>
+      </div>
+
+      <p class="message" id="status" role="status" hidden></p>
+      <p class="fineprint">Inventory and settings are managed in the <a href="admin.html">admin panel</a>.</p>
+    </article>
   </main>
 
+  <script src="store.js"></script>
   <script>
-    const CURRENCY_SYMBOL = "$";
+    (function () {
+      var els = {
+        storeName: document.getElementById("store-name"),
+        name: document.getElementById("product-name"),
+        description: document.getElementById("product-description"),
+        price: document.getElementById("product-price"),
+        stockPill: document.getElementById("stock-pill"),
+        qty: document.getElementById("qty"),
+        qtyMinus: document.getElementById("qty-minus"),
+        qtyPlus: document.getElementById("qty-plus"),
+        buy: document.getElementById("buy-button"),
+        status: document.getElementById("status")
+      };
 
-    const nameEl = document.getElementById("product-name");
-    const priceEl = document.getElementById("product-price");
-    const buttonEl = document.getElementById("buy-button");
-    const statusEl = document.getElementById("status");
+      var state = null;
+      var messageTimer = null;
 
-    function formatPrice(value) {
-      const amount = Number(value);
-      if (!Number.isFinite(amount)) return String(value);
-      return amount.toLocaleString(undefined, {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      });
-    }
+      function showMessage(text, type) {
+        els.status.textContent = text;
+        els.status.className = "message message-" + type;
+        els.status.hidden = false;
+        clearTimeout(messageTimer);
+        messageTimer = setTimeout(function () {
+          els.status.hidden = true;
+        }, 5000);
+      }
 
-    function renderProduct(product) {
-      nameEl.textContent = product.name;
-      priceEl.innerHTML =
-        '<span class="currency">' + CURRENCY_SYMBOL + "</span>" +
-        formatPrice(product.price);
-      buttonEl.disabled = false;
-      buttonEl.addEventListener("click", () => {
-        statusEl.textContent = "Added “" + product.name + "” to your cart.";
-      });
-    }
+      function getQty() {
+        if (!state) return 1;
+        var max = Math.max(1, state.product.stock);
+        var value = parseInt(els.qty.value, 10);
+        if (!Number.isFinite(value)) value = 1;
+        return Math.min(Math.max(value, 1), max);
+      }
 
-    function renderError(message) {
-      nameEl.textContent = "Something went wrong";
-      priceEl.textContent = "";
-      statusEl.innerHTML = '<span class="error">' + message + "</span>";
-    }
+      function updateButton() {
+        if (!state) return;
+        var product = state.product;
 
-    fetch("product.json", { cache: "no-store" })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Could not load product.json (HTTP " + response.status + ")");
+        if (product.stock <= 0) {
+          els.buy.textContent = "Out of stock";
+          els.buy.disabled = true;
+          return;
         }
-        return response.json();
-      })
-      .then((product) => {
-        if (!product || !product.name || product.price === undefined) {
-          throw new Error("product.json must contain a \"name\" and a \"price\".");
+
+        els.buy.disabled = false;
+        els.buy.textContent =
+          "Add to cart · " +
+          Store.formatPrice(product.price * getQty(), state.settings.currency);
+      }
+
+      function stockInfo(product, settings) {
+        if (product.stock <= 0) {
+          return { label: "Out of stock", className: "out" };
         }
-        renderProduct(product);
-      })
-      .catch((error) => {
-        renderError(
-          error.message +
-            ". If you opened this file directly, run a local server instead " +
-            "(for example: python -m http.server)."
+        if (product.stock <= settings.lowStockThreshold) {
+          return { label: "Low stock · " + product.stock + " left", className: "low" };
+        }
+        return { label: "In stock · " + product.stock + " available", className: "in" };
+      }
+
+      function render() {
+        var product = state.product;
+        var settings = state.settings;
+
+        document.title = settings.storeName;
+        els.storeName.textContent = settings.storeName;
+        els.name.textContent = product.name;
+
+        if (product.description) {
+          els.description.textContent = product.description;
+          els.description.hidden = false;
+        } else {
+          els.description.hidden = true;
+        }
+
+        els.price.textContent = Store.formatPrice(product.price, settings.currency);
+
+        var info = stockInfo(product, settings);
+        els.stockPill.textContent = info.label;
+        els.stockPill.className = "pill " + info.className;
+        els.stockPill.hidden = false;
+
+        var max = Math.max(1, product.stock);
+        var out = product.stock <= 0;
+        els.qty.max = String(max);
+        els.qty.disabled = out;
+        els.qtyMinus.disabled = out;
+        els.qtyPlus.disabled = out;
+
+        if (!out && getQty() > max) {
+          els.qty.value = String(max);
+        }
+
+        updateButton();
+      }
+
+      function applyData(data) {
+        state = data;
+        render();
+      }
+
+      function boot() {
+        var local = Store.getLocal();
+        if (local) {
+          applyData(Store.merge(local.product, local.settings));
+          return;
+        }
+        Store.loadRemote().then(function (seeds) {
+          applyData(Store.merge(seeds && seeds.product, seeds && seeds.settings));
+        });
+      }
+
+      els.qtyMinus.addEventListener("click", function () {
+        els.qty.value = String(Math.max(1, getQty() - 1));
+        updateButton();
+      });
+
+      els.qtyPlus.addEventListener("click", function () {
+        els.qty.value = String(getQty() + 1);
+        updateButton();
+      });
+
+      els.qty.addEventListener("input", updateButton);
+
+      els.qty.addEventListener("change", function () {
+        els.qty.value = String(getQty());
+        updateButton();
+      });
+
+      els.buy.addEventListener("click", function () {
+        if (!state || state.product.stock <= 0) return;
+
+        var product = state.product;
+        var qty = Math.min(getQty(), product.stock);
+
+        product.stock -= qty;
+
+        try {
+          Store.saveData(state);
+        } catch (error) {
+          showMessage(
+            "Could not update inventory in this browser. " + error.message,
+            "error"
+          );
+        }
+
+        els.qty.value = "1";
+        render();
+        showMessage(
+          "Added " + qty + " × " + product.name + " to your cart.",
+          "success"
         );
       });
+
+      // Keep the page in sync if the admin panel saves in another tab.
+      window.addEventListener("storage", function (event) {
+        if (event.key !== Store.STORAGE_KEY && event.key !== null) return;
+        var local = Store.getLocal();
+        if (!local) {
+          window.location.reload();
+          return;
+        }
+        applyData(Store.merge(local.product, local.settings));
+        els.status.hidden = true;
+      });
+
+      boot();
+    })();
   </script>
 </body>
 </html>

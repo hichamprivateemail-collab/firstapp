@@ -1,377 +1,460 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin - My Product</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin · Store</title>
+  <link rel="stylesheet" href="styles.css" />
   <style>
-    :root {
-      --bg: #f6f7fb;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --accent: #4f46e5;
-      --accent-dark: #4338ca;
-      --accent-soft: #eef2ff;
-      --border: #e5e7eb;
-      --success: #059669;
-      --success-bg: #ecfdf5;
-      --danger: #dc2626;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 40%);
-      color: var(--text);
-      min-height: 100vh;
-    }
-    .page {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 32px 20px 60px;
-    }
-    .topbar {
+    body.admin {
       display: flex;
+      flex-direction: column;
+    }
+
+    .admin-main {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    .admin-head {
+      display: flex;
+      align-items: flex-start;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 32px;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
     }
-    .brand {
-      font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: -0.02em;
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .back-link {
-      font-size: 0.9rem;
-      color: var(--muted);
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      transition: all 0.2s ease;
-    }
-    .back-link:hover { color: var(--accent); border-color: #c7d2fe; background: var(--accent-soft); }
 
-    .header { margin-bottom: 28px; }
-    .header h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
-    .header p { margin: 0; color: var(--muted); line-height: 1.6; }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 24px;
-      align-items: start;
-    }
-    .panel {
-      background: var(--card);
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow: 0 10px 40px rgba(79, 70, 229, 0.06), 0 1px 3px rgba(0,0,0,0.04);
-      border: 1px solid var(--border);
-    }
-    .panel h2 {
-      margin: 0 0 20px;
-      font-size: 1.1rem;
+    .admin-head h1 {
+      margin: 0 0 4px;
+      font-size: 26px;
       letter-spacing: -0.01em;
     }
-    .field { margin-bottom: 18px; }
-    label {
-      display: block;
-      font-size: 0.9rem;
+
+    .admin-head .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .save-state {
+      font-size: 13px;
       font-weight: 600;
-      margin-bottom: 8px;
-      color: #374151;
+      color: var(--success);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 6px 12px;
+      white-space: nowrap;
     }
-    input, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      color: var(--text);
-      background: #fff;
-      transition: border-color 0.2s, box-shadow 0.2s;
+
+    .save-state.dirty {
+      color: var(--warning);
+      background: #fffbeb;
+      border-color: #fde68a;
     }
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: #a5b4fc;
-      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+
+    .admin-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
     }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .hint { margin-top: 6px; font-size: 0.8rem; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 16px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .optional {
+      color: var(--muted);
+      font-weight: 500;
+    }
 
     .actions {
       display: flex;
-      gap: 12px;
       align-items: center;
-      margin-top: 24px;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .actions-left {
+      display: flex;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      font-family: inherit;
-      transition: all 0.2s ease;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
-    }
-    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
-    .btn-secondary {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover { background: #f9fafb; border-color: #c7d2fe; color: var(--accent); }
 
-    .msg {
+    .admin-main .message {
       margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      display: none;
-    }
-    .msg.show { display: block; }
-    .msg.success { background: var(--success-bg); color: #065f46; border: 1px solid #a7f3d0; }
-    .msg.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-
-    /* Preview */
-    .preview-card {
-      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-      border-radius: 16px;
-      padding: 28px;
-      color: #fff;
-      margin-bottom: 20px;
-      min-height: 180px;
-    }
-    .preview-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      opacity: 0.8;
-      margin-bottom: 16px;
-      display: block;
-    }
-    .preview-name { margin: 0 0 8px; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
-    .preview-desc { margin: 0 0 20px; font-size: 0.9rem; line-height: 1.6; opacity: 0.9; }
-    .preview-price {
-      display: inline-block;
-      background: rgba(255,255,255,0.2);
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-size: 1.4rem;
-      font-weight: 700;
-      backdrop-filter: blur(4px);
     }
 
-    .export-box label { margin-bottom: 8px; }
-    .export-box textarea {
-      min-height: 140px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
-      line-height: 1.6;
-      background: #f9fafb;
-      color: #374151;
-      resize: vertical;
-    }
-    .export-note {
-      margin: 10px 0 0;
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.6;
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    @media (max-width: 860px) {
-      .layout { grid-template-columns: 1fr; }
-      .row { grid-template-columns: 1fr; gap: 0; }
+    @media (max-width: 420px) {
+      .field-row {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
-<body>
-  <div class="page">
-    <div class="topbar">
-      <a class="brand" href="index.html">MyStore</a>
-      <div style="display:flex; gap:10px;">
-        <a class="back-link" href="inventory.html">Inventory</a>
-        <a class="back-link" href="index.html">&larr; Back to product</a>
+<body class="admin">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span id="store-name">Store</span>
+      <span class="admin-tag">Admin</span>
+    </div>
+    <a class="topbar-link" href="index.html">View store →</a>
+  </header>
+
+  <main class="admin-main">
+    <div class="admin-head">
+      <div>
+        <h1>Store admin</h1>
+        <p class="sub">Update settings and inventory. Changes save in this browser.</p>
       </div>
+      <span class="save-state" id="save-state">All changes saved</span>
     </div>
 
-    <div class="header">
-      <h1>Admin panel</h1>
-      <p>Update your product details and price. Changes are saved in this browser and reflected on the product page.</p>
-    </div>
+    <form id="admin-form" novalidate>
+      <div class="grid">
+        <section class="card">
+          <h2>Store settings</h2>
 
-    <div class="layout">
-      <section class="panel">
-        <h2>Product details</h2>
-
-        <div class="field">
-          <label for="name">Product name</label>
-          <input id="name" type="text" placeholder="My Product">
-        </div>
-
-        <div class="field">
-          <label for="description">Description</label>
-          <input id="description" type="text" placeholder="A short description of your product">
-          <div class="hint">Keep it short and clear for the product page.</div>
-        </div>
-
-        <div class="row">
           <div class="field">
-            <label for="price">Price</label>
-            <input id="price" type="number" step="0.01" min="0" placeholder="19.99">
+            <label for="store-name-input">Store name</label>
+            <input class="input" id="store-name-input" type="text" maxlength="60" autocomplete="off" />
           </div>
+
           <div class="field">
             <label for="currency">Currency</label>
-            <input id="currency" type="text" placeholder="USD" maxlength="10">
+            <select class="select" id="currency">
+              <option value="USD">USD — US Dollar</option>
+              <option value="EUR">EUR — Euro</option>
+              <option value="GBP">GBP — British Pound</option>
+              <option value="CAD">CAD — Canadian Dollar</option>
+              <option value="AUD">AUD — Australian Dollar</option>
+              <option value="JPY">JPY — Japanese Yen</option>
+              <option value="CNY">CNY — Chinese Yuan</option>
+              <option value="INR">INR — Indian Rupee</option>
+              <option value="CHF">CHF — Swiss Franc</option>
+              <option value="SEK">SEK — Swedish Krona</option>
+              <option value="BRL">BRL — Brazilian Real</option>
+              <option value="MXN">MXN — Mexican Peso</option>
+              <option value="ZAR">ZAR — South African Rand</option>
+              <option value="NGN">NGN — Nigerian Naira</option>
+              <option value="AED">AED — UAE Dirham</option>
+              <option value="SGD">SGD — Singapore Dollar</option>
+            </select>
+            <span class="hint" id="currency-preview"></span>
           </div>
-        </div>
 
-        <div class="field">
-          <label for="stock">Stock quantity</label>
-          <input id="stock" type="number" step="1" min="0" placeholder="25">
-          <div class="hint">Number of units available in inventory.</div>
-        </div>
+          <div class="field" style="margin-bottom: 0;">
+            <label for="low-stock">Low-stock threshold</label>
+            <input class="input" id="low-stock" type="number" min="0" step="1" />
+            <span class="hint">Show a low-stock warning at or below this quantity.</span>
+          </div>
+        </section>
 
-        <div class="actions">
-          <button class="btn btn-primary" id="saveBtn">Save changes</button>
-          <button class="btn btn-secondary" id="resetBtn" type="button">Reset to data.json</button>
-        </div>
-        <div class="msg" id="msg"></div>
-      </section>
+        <section class="card">
+          <h2>Inventory</h2>
 
-      <aside class="panel">
-        <h2>Live preview</h2>
-        <div class="preview-card">
-          <span class="preview-label">Product preview</span>
-          <p class="preview-name" id="previewName">My Product</p>
-          <p class="preview-desc" id="previewDesc">A short description of your product.</p>
-          <span class="preview-price" id="previewPrice">USD 0.00</span>
-          <div style="margin-top:14px; font-size:0.85rem; opacity:0.9;">Stock: <strong id="previewStock">0</strong></div>
-        </div>
+          <div class="field">
+            <label for="product-name-input">Product name</label>
+            <input class="input" id="product-name-input" type="text" maxlength="80" autocomplete="off" />
+          </div>
 
-        <div class="export-box">
-          <label for="json">data.json (export)</label>
-          <textarea id="json" readonly></textarea>
-          <p class="export-note">To make the change permanent for everyone, copy this JSON into <code>my-product/data.json</code>.</p>
-        </div>
-      </aside>
-    </div>
-  </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="price">Price</label>
+              <input class="input" id="price" type="number" min="0" step="0.01" />
+            </div>
+            <div class="field">
+              <label for="stock">Stock quantity</label>
+              <input class="input" id="stock" type="number" min="0" step="1" />
+            </div>
+          </div>
 
+          <div class="field" style="margin-bottom: 0;">
+            <label for="description">Description <span class="optional">(optional)</span></label>
+            <textarea class="textarea" id="description" maxlength="280"></textarea>
+          </div>
+        </section>
+      </div>
+
+      <div class="actions card">
+        <div class="actions-left">
+          <button class="btn btn-primary" type="submit">Save changes</button>
+          <button class="btn btn-secondary" type="button" id="reset-btn">Reset to defaults</button>
+        </div>
+        <button class="btn btn-ghost" type="button" id="download-btn">Download backup</button>
+      </div>
+
+      <p class="message" id="admin-message" role="status" hidden></p>
+      <p class="fineprint">
+        Changes are stored in this browser (localStorage). Use “Download backup” to keep a
+        JSON copy of the current settings and inventory.
+      </p>
+    </form>
+  </main>
+
+  <script src="store.js"></script>
   <script>
-    const STORAGE_KEY = 'productData';
-    const DEFAULT_PRODUCT = { name: 'My Product', description: 'A simple, reliable product made for everyday use.', price: 19.99, currency: 'USD', stock: 25 };
-
-    function getFormData() {
-      const stockVal = parseInt(document.getElementById('stock').value, 10);
-      return {
-        name: document.getElementById('name').value.trim() || 'My Product',
-        description: document.getElementById('description').value.trim() || 'A simple, reliable product made for everyday use.',
-        price: parseFloat(document.getElementById('price').value),
-        currency: document.getElementById('currency').value.trim() || 'USD',
-        stock: Number.isFinite(stockVal) ? stockVal : 0
+    (function () {
+      var form = document.getElementById("admin-form");
+      var els = {
+        topbarName: document.getElementById("store-name"),
+        saveState: document.getElementById("save-state"),
+        message: document.getElementById("admin-message"),
+        storeName: document.getElementById("store-name-input"),
+        currency: document.getElementById("currency"),
+        currencyPreview: document.getElementById("currency-preview"),
+        lowStock: document.getElementById("low-stock"),
+        name: document.getElementById("product-name-input"),
+        price: document.getElementById("price"),
+        stock: document.getElementById("stock"),
+        description: document.getElementById("description"),
+        reset: document.getElementById("reset-btn"),
+        download: document.getElementById("download-btn")
       };
-    }
 
-    function render(data) {
-      const price = Number.isFinite(data.price) ? data.price : 0;
-      const currency = data.currency || 'USD';
-      const stock = Math.max(0, parseInt(data.stock, 10) || 0);
-      const priceText = currency + ' ' + price.toFixed(2);
+      var state = null;
+      var seedCache = null;
+      var dirty = false;
+      var messageTimer = null;
 
-      document.getElementById('previewName').textContent = data.name;
-      document.getElementById('previewDesc').textContent = data.description;
-      document.getElementById('previewPrice').textContent = priceText;
-      document.getElementById('previewStock').textContent = stock;
-      document.getElementById('json').value = JSON.stringify({
-        name: data.name,
-        description: data.description,
-        price: price,
-        currency: currency,
-        stock: stock
-      }, null, 2);
-    }
-
-    function showMsg(text, type) {
-      const el = document.getElementById('msg');
-      el.textContent = text;
-      el.className = 'msg show ' + type;
-    }
-
-    function fillForm(data) {
-      const merged = { ...DEFAULT_PRODUCT, ...data };
-      document.getElementById('name').value = merged.name || '';
-      document.getElementById('description').value = merged.description || '';
-      document.getElementById('price').value = merged.price ?? '';
-      document.getElementById('currency').value = merged.currency || 'USD';
-      document.getElementById('stock').value = merged.stock ?? 0;
-      render(getFormData());
-    }
-
-    async function loadInitial() {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (saved) { fillForm(saved); return; }
-      try {
-        const res = await fetch('data.json');
-        fillForm(await res.json());
-      } catch (e) {
-        fillForm(DEFAULT_PRODUCT);
+      function showMessage(text, type) {
+        els.message.textContent = text;
+        els.message.className = "message message-" + type;
+        els.message.hidden = false;
+        clearTimeout(messageTimer);
+        messageTimer = setTimeout(function () {
+          els.message.hidden = true;
+        }, 5000);
       }
-    }
 
-    // Live preview updates
-    ['name', 'description', 'price', 'currency', 'stock'].forEach(id => {
-      document.getElementById(id).addEventListener('input', () => render(getFormData()));
-    });
-
-    document.getElementById('saveBtn').addEventListener('click', () => {
-      const data = getFormData();
-      if (!Number.isFinite(data.price) || data.price < 0) {
-        showMsg('Please enter a valid price (0 or higher).', 'error');
-        return;
+      function setDirty(value) {
+        dirty = value;
+        els.saveState.textContent = value ? "Unsaved changes" : "All changes saved";
+        els.saveState.classList.toggle("dirty", value);
       }
-      if (!Number.isInteger(data.stock) || data.stock < 0) {
-        showMsg('Please enter a valid stock quantity (0 or higher).', 'error');
-        return;
-      }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      render(data);
-      showMsg('Saved. The product and inventory pages will show the updated data.', 'success');
-    });
 
-    document.getElementById('resetBtn').addEventListener('click', async () => {
-      localStorage.removeItem(STORAGE_KEY);
-      try {
-        const res = await fetch('data.json');
-        fillForm(await res.json());
-        showMsg('Reset to data.json values.', 'success');
-      } catch (e) {
-        fillForm(DEFAULT_PRODUCT);
-        showMsg('Reset to default values (could not read data.json).', 'success');
+      function updateCurrencyPreview() {
+        els.currencyPreview.textContent =
+          "Preview: " + Store.formatPrice(1234.5, els.currency.value);
       }
-    });
 
-    loadInitial();
+      function clearInvalid() {
+        [els.storeName, els.name, els.price, els.stock, els.lowStock].forEach(
+          function (el) {
+            el.classList.remove("invalid");
+          }
+        );
+      }
+
+      function markInvalid(el) {
+        el.classList.add("invalid");
+      }
+
+      function fill(data) {
+        state = data;
+        els.storeName.value = data.settings.storeName;
+        els.currency.value = data.settings.currency;
+        els.lowStock.value = String(data.settings.lowStockThreshold);
+        els.name.value = data.product.name;
+        els.price.value = String(data.product.price);
+        els.stock.value = String(data.product.stock);
+        els.description.value = data.product.description || "";
+        els.topbarName.textContent = data.settings.storeName;
+        clearInvalid();
+        updateCurrencyPreview();
+        setDirty(false);
+      }
+
+      function validate() {
+        clearInvalid();
+        var errors = [];
+
+        if (!els.storeName.value.trim()) {
+          errors.push("Store name is required.");
+          markInvalid(els.storeName);
+        }
+
+        if (!els.name.value.trim()) {
+          errors.push("Product name is required.");
+          markInvalid(els.name);
+        }
+
+        var price = Number(els.price.value);
+        if (els.price.value.trim() === "" || !Number.isFinite(price) || price < 0) {
+          errors.push("Price must be a number of 0 or more.");
+          markInvalid(els.price);
+        }
+
+        var stock = Number(els.stock.value);
+        if (
+          els.stock.value.trim() === "" ||
+          !Number.isFinite(stock) ||
+          stock < 0 ||
+          Math.floor(stock) !== stock
+        ) {
+          errors.push("Stock must be a whole number of 0 or more.");
+          markInvalid(els.stock);
+        }
+
+        var low = Number(els.lowStock.value);
+        if (
+          els.lowStock.value.trim() === "" ||
+          !Number.isFinite(low) ||
+          low < 0 ||
+          Math.floor(low) !== low
+        ) {
+          errors.push("Low-stock threshold must be a whole number of 0 or more.");
+          markInvalid(els.lowStock);
+        }
+
+        return errors;
+      }
+
+      function readForm() {
+        return Store.merge(
+          {
+            name: els.name.value,
+            price: els.price.value,
+            stock: els.stock.value,
+            description: els.description.value
+          },
+          {
+            storeName: els.storeName.value,
+            currency: els.currency.value,
+            lowStockThreshold: els.lowStock.value
+          }
+        );
+      }
+
+      function boot() {
+        var local = Store.getLocal();
+        if (local) {
+          fill(Store.merge(local.product, local.settings));
+          return;
+        }
+        Store.loadRemote().then(function (seeds) {
+          seedCache = seeds;
+          fill(Store.merge(seeds && seeds.product, seeds && seeds.settings));
+        });
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        var errors = validate();
+        if (errors.length) {
+          showMessage(
+            errors[0] +
+              (errors.length > 1 ? " (" + errors.length + " issues to fix)" : ""),
+            "error"
+          );
+          return;
+        }
+
+        try {
+          state = Store.saveData(readForm());
+        } catch (error) {
+          showMessage("Could not save: " + error.message, "error");
+          return;
+        }
+
+        fill(state);
+        showMessage("Saved your changes.", "success");
+      });
+
+      form.addEventListener("input", function () {
+        setDirty(true);
+      });
+
+      form.addEventListener("change", function () {
+        setDirty(true);
+      });
+
+      els.storeName.addEventListener("input", function () {
+        els.topbarName.textContent = els.storeName.value || "Store";
+      });
+
+      els.currency.addEventListener("change", updateCurrencyPreview);
+
+      els.reset.addEventListener("click", function () {
+        var ok = window.confirm(
+          "Reset settings and inventory to the defaults? This clears changes saved in this browser."
+        );
+        if (!ok) return;
+
+        Store.resetData();
+
+        var apply = function (seeds) {
+          fill(Store.merge(seeds && seeds.product, seeds && seeds.settings));
+          showMessage("Reset to defaults.", "info");
+        };
+
+        if (seedCache) {
+          apply(seedCache);
+        } else {
+          Store.loadRemote().then(apply);
+        }
+      });
+
+      els.download.addEventListener("click", function () {
+        var data = state || Store.merge(null, null);
+        var json = JSON.stringify(data, null, 2);
+        var blob = new Blob([json], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+
+        link.href = url;
+        link.download = "store-data.json";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 0);
+
+        showMessage("Backup of saved data downloaded.", "info");
+      });
+
+      window.addEventListener("beforeunload", function (event) {
+        if (!dirty) return;
+        event.preventDefault();
+        event.returnValue = "";
+      });
+
+      boot();
+    })();
   </script>
 </body>
 </html>

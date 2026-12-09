@@ -1,0 +1,5 @@
+{
+  "storeName": "My Store",
+  "currency": "USD",
+  "lowStockThreshold": 5
+}

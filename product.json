@@ -1,4 +1,6 @@
 {
   "name": "Wireless Headphones",
-  "price": 79.99
+  "price": 79.99,
+  "stock": 12,
+  "description": "Comfortable over-ear wireless headphones with up to 30 hours of battery life and a built-in microphone."
 }
